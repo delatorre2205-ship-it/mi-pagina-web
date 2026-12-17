@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vidriería Solución en Puno: fabricación e instalación a medida de ventanas, puertas, espejos, mamparas y vitrinas.">
+  <title>Vidriería Solución | Puno</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio">
+        <span class="brand-name">VIDRIERÍA SOLUCIÓN</span>
+        <span class="brand-tag">Puno • Vidrio y Aluminio a Medida</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="siteNav">
+        ☰
+      </button>
+
+      <nav class="site-nav" id="siteNav" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#proceso">Cómo trabajamos</a>
+        <a href="#qr">QR y Cotización</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="container">
+        <h1>Vidrios de calidad para tu hogar y tu negocio en Puno</h1>
+        <p>
+          Hola, soy Jefferson. En Vidriería Solución fabricamos e instalamos ventanas, puertas,
+          espejos, mamparas y vitrinas a medida con buenos acabados y entrega responsable.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#qr">COTIZAR AHORA</a>
+          <a class="btn btn-secondary" href="#servicios">VER SERVICIOS</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="servicios">
+      <div class="container">
+        <h2 class="section-title">Nuestros Servicios</h2>
+        <p class="section-subtitle">
+          Trabajos a medida adaptados a cada espacio, con atención personalizada y materiales duraderos.
+        </p>
+
+        <div class="filter-bar" role="group" aria-label="Filtrar servicios">
+          <button class="filter-btn is-active" type="button" data-filter="all">Todos</button>
+          <button class="filter-btn" type="button" data-filter="hogar">Hogar</button>
+          <button class="filter-btn" type="button" data-filter="negocio">Negocio</button>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card" data-category="hogar">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600" alt="Ventanas de vidrio modernas en vivienda">
+            <div class="card-body">
+              <h3>Ventanas de Vidrio</h3>
+              <p>Corredizas y fijas, modernas y seguras para brindar mayor iluminación y buen acabado.</p>
+              <a class="card-link" href="#qr" data-select-service="Ventanas de Vidrio">Solicitar cotización →</a>
+            </div>
+          </article>
+
+          <article class="card" data-category="hogar">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600" alt="Puertas de vidrio y mamparas para baño y ambientes">
+            <div class="card-body">
+              <h3>Puertas, Espejos y Mamparas</h3>
+              <p>Puertas resistentes, espejos a medida y mamparas que hacen ver tu baño o cuarto más limpio y moderno.</p>
+              <a class="card-link" href="#qr" data-select-service="Espejos y Mamparas">Solicitar cotización →</a>
+            </div>
+          </article>
+
+          <article class="card" data-category="negocio">
+            <img src="https://images.unsplash.com/photo-1618220179428-22790b461013?w=600" alt="Vitrinas y mostradores de vidrio para negocio">
+            <div class="card-body">
+              <h3>Vitrinas y Mostradores</h3>
+              <p>Diseños funcionales para tiendas y locales comerciales, pensados para exhibir mejor tus productos.</p>
+              <a class="card-link" href="#qr" data-select-service="Vitrinas y Mostradores">Solicitar cotización →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="proceso">
+      <div class="container">
+        <h2 class="section-title">¿Cómo Trabajamos?</h2>
+        <p class="section-subtitle">
+          Cada proyecto lo hacemos con cuidado, precios justos y cumplimiento en la fecha acordada.
+        </p>
+        <div class="info-grid">
+          <div class="info-box">
+            <h3>1. Nos escribes</h3>
+            <p>Nos cuentas qué necesitas o qué espacio quieres mejorar.</p>
+          </div>
+          <div class="info-box">
+            <h3>2. Te cotizamos</h3>
+            <p>Te damos una propuesta clara y sin compromiso.</p>
+          </div>
+          <div class="info-box">
+            <h3>3. Fabricamos</h3>
+            <p>Preparamos tu pedido a la medida exacta con buenos materiales.</p>
+          </div>
+          <div class="info-box">
+            <h3>4. Instalamos</h3>
+            <p>Dejamos todo instalado, funcionando y limpio.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section qr-section" id="qr">
+      <div class="container qr-layout">
+        <div class="qr-card">
+          <h2 class="section-title">Escanea mi QR</h2>
+          <img id="qrImage" src="../assets/qr.png" alt="Código QR de Vidriería Solución">
+          <p class="qr-caption">
+            Apunta la cámara de tu celular al código QR (haz clic en la imagen para ampliarla).
+          </p>
+        </div>
+
+        <div class="quote-box">
+          <h3>Arma tu mensaje de cotización</h3>
+          <form id="quoteForm">
+            <div class="form-group">
+              <label for="serviceSelect">Servicio</label>
+              <select id="serviceSelect">
+                <option value="Ventanas de Vidrio">Ventanas de Vidrio</option>
+                <option value="Puertas de Vidrio">Puertas de Vidrio</option>
+                <option value="Espejos y Mamparas">Espejos y Mamparas</option>
+                <option value="Vitrinas y Mostradores">Vitrinas y Mostradores</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="measuresInput">Medidas aproximadas</label>
+              <input id="measuresInput" type="text" placeholder="Ej. 1.50 m x 1.20 m">
+            </div>
+
+            <div class="form-group">
+              <label for="detailsInput">Detalles adicionales</label>
+              <textarea id="detailsInput" rows="2" placeholder="Color de perfil, grosor o zona en Puno"></textarea>
+            </div>
+
+            <div class="hero-actions">
+              <button class="btn btn-primary" type="submit">Generar mensaje</button>
+              <button class="btn btn-secondary" id="copySummaryBtn" type="button" style="color:#0e4a6e;border-color:#0e4a6e;">Copiar mensaje</button>
+            </div>
+
+            <div class="form-group" style="margin-top:14px;">
+              <label for="quoteSummary">Mensaje listo para enviar</label>
+              <textarea id="quoteSummary" rows="3" readonly placeholder="Aquí aparecerá tu texto de cotización..."></textarea>
+            </div>
+
+            <p class="status-msg" id="statusMsg" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="qr-modal" id="qrModal" aria-hidden="true" role="dialog" aria-label="Código QR ampliado">
+    <div class="qr-modal-content">
+      <button class="modal-close" id="closeQrModal" type="button" aria-label="Cerrar">×</button>
+      <h3 style="margin-top:0;color:#0e4a6e;">Vidriería Solución</h3>
+      <img src="../assets/qr.png" alt="Código QR ampliado de Vidriería Solución">
+      <p class="qr-caption">Escanea con tu cámara para acceder.</p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p><strong>Vidriería Solución</strong> • Puno - Perú</p>
+    <p>Jefferson de la Torre • <span id="currentYear">2026</span></p>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
