@@ -1,138 +1,165 @@
+/* =========================================================
+   VIDRIERÍA SOLUCIÓN | Interacciones de la página
+   ========================================================= */
 document.addEventListener("DOMContentLoaded", () => {
-  // Menú móvil
-  const navToggle = document.getElementById("navToggle");
-  const siteNav = document.getElementById("siteNav");
+  const $ = (selector, scope = document) => scope.querySelector(selector);
+  const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
+
+  // Menú adaptable para celulares
+  const navToggle = $("#navToggle");
+  const siteNav = $("#siteNav");
+
+  const closeMenu = () => {
+    if (!navToggle || !siteNav) return;
+    siteNav.classList.remove("is-open");
+    navToggle.setAttribute("aria-expanded", "false");
+    navToggle.setAttribute("aria-label", "Abrir menú");
+  };
 
   if (navToggle && siteNav) {
     navToggle.addEventListener("click", () => {
-      const isOpen = siteNav.classList.toggle("is-open");
-      navToggle.setAttribute("aria-expanded", String(isOpen));
+      const opened = siteNav.classList.toggle("is-open");
+      navToggle.setAttribute("aria-expanded", String(opened));
+      navToggle.setAttribute("aria-label", opened ? "Cerrar menú" : "Abrir menú");
     });
-
-    siteNav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        siteNav.classList.remove("is-open");
-        navToggle.setAttribute("aria-expanded", "false");
-      });
+    $$("a", siteNav).forEach(link => link.addEventListener("click", closeMenu));
+    document.addEventListener("click", event => {
+      if (!siteNav.contains(event.target) && !navToggle.contains(event.target)) closeMenu();
+    });
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 720) closeMenu();
     });
   }
 
-  // Filtro de servicios
-  const filterButtons = document.querySelectorAll(".filter-btn");
-  const serviceCards = document.querySelectorAll(".card[data-category]");
-  const serviceSelect = document.getElementById("serviceSelect");
+  // Filtro de servicios: todos, hogar o negocio
+  const filterButtons = $$(".filter-btn");
+  const serviceCards = $$(".card[data-category]");
 
-  filterButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const filter = btn.dataset.filter;
-
-      filterButtons.forEach((b) => b.classList.remove("is-active"));
-      btn.classList.add("is-active");
-
-      serviceCards.forEach((card) => {
-        const match = filter === "all" || card.dataset.category === filter;
-        card.classList.toggle("is-hidden", !match);
+  filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      const filter = button.dataset.filter || "all";
+      filterButtons.forEach(item => {
+        const active = item === button;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+      serviceCards.forEach(card => {
+        const visible = filter === "all" || card.dataset.category === filter;
+        card.classList.toggle("is-hidden", !visible);
+        card.setAttribute("aria-hidden", String(!visible));
       });
     });
   });
 
-  // Preseleccionar servicio desde la tarjeta
-  document.querySelectorAll("[data-select-service]").forEach((trigger) => {
-    trigger.addEventListener("click", () => {
-      const selected = trigger.dataset.selectService;
-      if (serviceSelect && selected) {
-        serviceSelect.value = selected;
-      }
+  // Elegir automáticamente el servicio al pulsar una tarjeta
+  const serviceSelect = $("#serviceSelect");
+  $$('[data-select-service]').forEach(link => {
+    link.addEventListener("click", () => {
+      const requested = link.dataset.selectService;
+      if (!serviceSelect || !requested) return;
+      const matchingOption = [...serviceSelect.options].find(option =>
+        option.value === requested || option.textContent.trim() === requested
+      );
+      if (matchingOption) serviceSelect.value = matchingOption.value;
     });
   });
 
-  // Resumen de cotización rápida
-  const quoteForm = document.getElementById("quoteForm");
-  const quoteSummary = document.getElementById("quoteSummary");
-  const copySummaryBtn = document.getElementById("copySummaryBtn");
-  const statusMsg = document.getElementById("statusMsg");
+  // Crear el texto de solicitud de cotización
+  const quoteForm = $("#quoteForm");
+  const quoteSummary = $("#quoteSummary");
+  const copySummaryBtn = $("#copySummaryBtn");
+  const statusMsg = $("#statusMsg");
+
+  const showStatus = message => {
+    if (statusMsg) statusMsg.textContent = message;
+  };
 
   if (quoteForm && quoteSummary) {
-    quoteForm.addEventListener("submit", (event) => {
+    quoteForm.addEventListener("submit", event => {
       event.preventDefault();
-      const servicio = document.getElementById("serviceSelect")?.value || "Trabajo en vidrio/aluminio";
-      const medidas = document.getElementById("measuresInput")?.value.trim() || "Por confirmar";
-      const detalle = document.getElementById("detailsInput")?.value.trim() || "Sin detalles extra";
+      const service = serviceSelect?.value || "Trabajo en vidrio y aluminio";
+      const measures = $("#measuresInput")?.value.trim() || "Por confirmar";
+      const details = $("#detailsInput")?.value.trim() || "Sin detalles adicionales";
 
-      quoteSummary.value =
-        `Hola Vidriería Solución (Puno), deseo cotizar: ${servicio}. ` +
-        `Medidas aprox.: ${medidas}. Detalles: ${detalle}.`;
-
-      if (statusMsg) {
-        statusMsg.textContent = "Resumen listo. Puedes copiarlo y enviarlo.";
-      }
+      quoteSummary.value = [
+        "Hola, Vidriería Solución. Deseo solicitar una cotización.",
+        `Servicio: ${service}.`,
+        `Medidas aproximadas: ${measures}.`,
+        `Detalles: ${details}.`,
+        "Quedo atento(a) a su respuesta. Gracias."
+      ].join("\n");
+      showStatus("Tu mensaje está listo. Ahora puedes copiarlo y enviarlo.");
     });
   }
 
+  // Copiar el mensaje generado
   if (copySummaryBtn && quoteSummary) {
     copySummaryBtn.addEventListener("click", async () => {
-      const textToCopy = quoteSummary.value.trim();
-      if (!textToCopy) {
-        if (statusMsg) {
-          statusMsg.textContent = "Primero genera el resumen de tu cotización.";
-        }
+      const text = quoteSummary.value.trim();
+      if (!text) {
+        showStatus("Primero pulsa «Generar mensaje» para crear tu cotización.");
         return;
       }
-
       try {
-        await navigator.clipboard.writeText(textToCopy);
-        if (statusMsg) {
-          statusMsg.textContent = "Resumen copiado al portapapeles.";
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          quoteSummary.focus();
+          quoteSummary.select();
+          const copied = document.execCommand("copy");
+          if (!copied) throw new Error("No se pudo copiar automáticamente");
         }
-      } catch {
+        showStatus("Mensaje copiado. Ya puedes pegarlo en WhatsApp.");
+      } catch (error) {
+        quoteSummary.focus();
         quoteSummary.select();
-        document.execCommand("copy");
-        if (statusMsg) {
-          statusMsg.textContent = "Resumen seleccionado/copiado.";
-        }
+        showStatus("Seleccionamos el mensaje: cópialo con Ctrl + C.");
       }
     });
   }
 
-  // Ampliar QR en modal
-  const qrImage = document.getElementById("qrImage");
-  const qrModal = document.getElementById("qrModal");
-  const closeQrModal = document.getElementById("closeQrModal");
+  // Ampliar el código QR en una ventana modal
+  const qrImage = $("#qrImage");
+  const qrModal = $("#qrModal");
+  const closeQrModal = $("#closeQrModal");
 
-  if (qrImage && qrModal) {
-    qrImage.addEventListener("click", () => {
-      qrModal.classList.add("is-open");
-      qrModal.setAttribute("aria-hidden", "false");
-    });
-  }
+  const openModal = () => {
+    if (!qrModal) return;
+    qrModal.classList.add("is-open");
+    qrModal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    closeQrModal?.focus();
+  };
 
-  function hideModal() {
+  const hideModal = () => {
     if (!qrModal) return;
     qrModal.classList.remove("is-open");
     qrModal.setAttribute("aria-hidden", "true");
-  }
+    document.body.classList.remove("modal-open");
+    qrImage?.focus();
+  };
 
-  if (closeQrModal) {
-    closeQrModal.addEventListener("click", hideModal);
-  }
-
-  if (qrModal) {
-    qrModal.addEventListener("click", (event) => {
-      if (event.target === qrModal) {
-        hideModal();
+  if (qrImage && qrModal) {
+    qrImage.setAttribute("tabindex", "0");
+    qrImage.setAttribute("role", "button");
+    qrImage.setAttribute("aria-label", "Ampliar código QR");
+    qrImage.addEventListener("click", openModal);
+    qrImage.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openModal();
       }
     });
   }
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      hideModal();
-    }
+  closeQrModal?.addEventListener("click", hideModal);
+  qrModal?.addEventListener("click", event => {
+    if (event.target === qrModal) hideModal();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") hideModal();
   });
 
-  // Año dinámico en footer
-  const yearSpan = document.getElementById("currentYear");
-  if (yearSpan) {
-    yearSpan.textContent = String(new Date().getFullYear());
-  }
+  // Actualizar automáticamente el año del pie de página
+  const year = $("#currentYear");
+  if (year) year.textContent = String(new Date().getFullYear());
 });
